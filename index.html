@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Responsive e-commerce product catalogue with support for 5,000 products."
+    >
+
+    <title>ShopZone - Product Catalogue</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="#" class="logo">
+                🛍️ ShopZone
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="#home">Home</a>
+                <a href="#products">Products</a>
+                <a href="#categories">Categories</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <button
+                type="button"
+                class="cart-button"
+                id="cartButton"
+                aria-label="Shopping cart"
+            >
+                🛒 Cart
+                <span id="cartCount">0</span>
+            </button>
+
+        </div>
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+                    <p class="eyebrow">LEVEL 13 • E-COMMERCE</p>
+
+                    <h1>
+                        Discover Products
+                        <span>You’ll Love</span>
+                    </h1>
+
+                    <p>
+                        Explore our responsive product catalogue with
+                        thousands of products across multiple categories.
+                    </p>
+
+                    <a href="#products" class="primary-button">
+                        Explore Products
+                    </a>
+                </div>
+
+                <div class="hero-card" aria-hidden="true">
+                    🛍️
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Product Catalogue -->
+        <section class="catalogue-section" id="products">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">OUR COLLECTION</p>
+
+                        <h2>Product Catalogue</h2>
+
+                        <p>
+                            Search, filter and explore our products.
+                        </p>
+                    </div>
+
+                    <div class="performance-info">
+                        <strong id="productCount">0</strong>
+                        <span>Products</span>
+
+                        <small id="loadTime">
+                            Loading...
+                        </small>
+                    </div>
+                </div>
+
+
+                <!-- Search & Filters -->
+                <div class="catalogue-controls">
+
+                    <div class="search-box">
+                        <label for="searchInput">
+                            Search products
+                        </label>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search by product name..."
+                            maxlength="100"
+                            autocomplete="off"
+                        >
+                    </div>
+
+
+                    <div class="filter-box">
+                        <label for="categoryFilter">
+                            Category
+                        </label>
+
+                        <select id="categoryFilter">
+                            <option value="all">
+                                All Categories
+                            </option>
+                        </select>
+                    </div>
+
+
+                    <div class="sort-box">
+                        <label for="sortSelect">
+                            Sort By
+                        </label>
+
+                        <select id="sortSelect">
+                            <option value="default">
+                                Default
+                            </option>
+
+                            <option value="price-low">
+                                Price: Low to High
+                            </option>
+
+                            <option value="price-high">
+                                Price: High to Low
+                            </option>
+
+                            <option value="rating">
+                                Highest Rating
+                            </option>
+
+                            <option value="name">
+                                Name: A-Z
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <!-- Status Message -->
+                <div
+                    class="status-message"
+                    id="statusMessage"
+                    role="status"
+                    aria-live="polite"
+                >
+                    Loading products...
+                </div>
+
+
+                <!-- Product Grid -->
+                <div
+                    class="product-grid"
+                    id="productGrid"
+                    aria-live="polite"
+                >
+                </div>
+
+
+                <!-- Empty State -->
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                    hidden
+                >
+                    <div class="empty-icon">🔍</div>
+
+                    <h3>No products found</h3>
+
+                    <p>
+                        Try changing your search or filter.
+                    </p>
+                </div>
+
+
+                <!-- Pagination -->
+                <nav
+                    class="pagination"
+                    id="pagination"
+                    aria-label="Product pagination"
+                >
+                </nav>
+
+            </div>
+
+        </section>
+
+
+        <!-- Categories -->
+        <section class="categories-section" id="categories">
+
+            <div class="container">
+
+                <div class="section-heading centered">
+                    <p class="eyebrow">SHOP BY CATEGORY</p>
+
+                    <h2>Popular Categories</h2>
+                </div>
+
+
+                <div class="category-grid">
+
+                    <article class="category-card">
+                        <span>💻</span>
+                        <h3>Electronics</h3>
+                        <p>Smart devices and accessories</p>
+                    </article>
+
+                    <article class="category-card">
+                        <span>👕</span>
+                        <h3>Fashion</h3>
+                        <p>Modern clothing and accessories</p>
+                    </article>
+
+                    <article class="category-card">
+                        <span>🏠</span>
+                        <h3>Home</h3>
+                        <p>Products for your home</p>
+                    </article>
+
+                    <article class="category-card">
+                        <span>📚</span>
+                        <h3>Books</h3>
+                        <p>Books for learning and entertainment</p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- About -->
+        <section class="about-section" id="about">
+
+            <div class="container about-content">
+
+                <div>
+                    <p class="eyebrow">ABOUT SHOPZONE</p>
+
+                    <h2>
+                        Simple shopping,
+                        better experience.
+                    </h2>
+                </div>
+
+                <p>
+                    ShopZone is a responsive e-commerce catalogue
+                    designed using semantic HTML, CSS Grid, Flexbox
+                    and efficient JavaScript rendering.
+                    The catalogue is designed to handle up to
+                    5,000 product records efficiently.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <div>
+                <strong>🛍️ ShopZone</strong>
+
+                <p>
+                    Modern e-commerce product catalogue.
+                </p>
+            </div>
+
+            <p>
+                © 2026 ShopZone. Built for Day 13.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
