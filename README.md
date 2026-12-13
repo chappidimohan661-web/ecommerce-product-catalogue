@@ -1,76 +1,74 @@
-# 🛍️ ShopZone — E-commerce Product Catalogue
+# 🛍️ ShopZone – Day 14 Task 1
 
-A responsive and interactive **E-commerce Product Catalogue** built using HTML5, CSS3, JavaScript, Vite, and Vitest.
+## Asynchronous Fetch Operations – E-commerce Product Catalogue
 
-## 📌 Day 13 — Task 1
+ShopZone is a responsive and interactive e-commerce product catalogue built using **HTML5, CSS3, Vanilla JavaScript, Vite and the Rick and Morty REST API**.
 
-This project focuses on building a clean and responsive e-commerce product catalogue using **Flexbox, CSS Grid, semantic HTML, and JavaScript**.
-
-The application is designed to handle **5,000 product records** efficiently.
+The application asynchronously fetches character data from a public API and processes the data into a large catalogue containing **10,000 records** for performance testing.
 
 ---
 
-## ✨ Features
-
-- Responsive e-commerce landing page
-- Semantic HTML5 structure
-- Product catalogue with 5,000 records
-- Product search
-- Category filtering
-- Product sorting
-- Pagination
-- Product images
-- Product ratings
-- Price display
-- Shopping cart counter
-- Loading/performance timing
-- Empty search result handling
-- Responsive design for desktop, tablet, and mobile
-- Error handling
-- Input validation
-
----
-
-## 🛠️ Technologies Used
+## 🚀 Technologies Used
 
 - HTML5
 - CSS3
-- JavaScript
+- Vanilla JavaScript
+- Fetch API
+- Rick and Morty API
 - Vite
 - Vitest
+- GitHub Actions
 
 ---
 
-## 📁 Project Structure
+## ✨ Day 14 Features
 
-```text
-ecommerce-product-catalogue/
-│
-├── index.html
-├── style.css
-├── script.js
-├── config.js
-├── products.js
-├── package.json
-├── README.md
-│
-└── tests/
-    └── catalogue.test.js
-```
+- Asynchronous API data fetching
+- Rick and Morty public REST API
+- Fetches all available character records
+- Processes records into 10,000 records
+- Real-time search
+- Status filtering
+- Species filtering
+- Sorting
+- Pagination
+- Dynamic product/character cards
+- API record count
+- Processed record count
+- Fetch performance timing
+- Render performance timing
+- Loading state
+- Error handling
+- Empty state
+- Input validation
+- Safe DOM rendering
+- Responsive design
+- Lazy-loaded images
+- Accessibility support
 
 ---
 
 ## 📊 Performance
 
-The application was tested with exactly **5,000 product records**.
+The application displays:
 
-### Result
+- **API Records** – Number of records received from the API
+- **Processed Records** – 10,000 records used for performance testing
+- **Fetch Time** – Time taken to fetch API data
+- **Render Time** – Time taken to render catalogue data
 
-```text
-Loaded 5,000 products in 2.50 ms
-```
+The application is designed to handle **10,000 processed records** efficiently.
 
-Only the products required for the current page are rendered in the DOM, which helps reduce unnecessary rendering work.
+---
+
+## 🔐 Security Considerations
+
+- No API key or secret is required.
+- User search input is length-limited.
+- Dynamic content uses safe DOM methods such as `textContent`.
+- Image URLs are accepted only when using HTTPS.
+- `.env.local` and environment-specific local files are ignored by Git.
+- No sensitive credentials are stored in the project.
 
 ---
 
@@ -78,152 +76,16 @@ Only the products required for the current page are rendered in the DOM, which h
 
 Vitest is used for automated testing.
 
-The tests verify:
+Tests cover:
 
-- Exactly 5,000 products are generated
-- Required product fields exist
-- Product prices are positive
-- Product ratings are within the valid range
-- Product image URLs are valid
+- API character normalization
+- 10,000-record dataset generation
+- Empty API data handling
+- Search input length validation
+- Non-string input handling
+- Search input trimming and lowercase conversion
 
-Run tests using:
-
-```bash
-npm test
-```
-
----
-
-## 🎨 Design Notes
-
-The interface uses:
-
-- **CSS Grid** for the product catalogue
-- **Flexbox** for navigation and controls
-- Responsive breakpoints for different screen sizes
-- Consistent spacing and typography
-- Product cards with clear visual hierarchy
-- Semantic HTML elements for better structure
-
----
-
-## 🔐 Security Considerations
-
-The application avoids inserting user input directly as HTML.
-
-Search input is processed and displayed safely using JavaScript DOM APIs.
-
-The application also limits search input length to prevent unnecessarily large input values.
-
-No sensitive user information is stored.
-
----
-
-## ⚠️ Error Handling
-
-The application handles:
-
-- Invalid search input
-- Empty search results
-- Missing product data
-- Image loading failures
-- Product generation errors
-
-User-friendly status messages are displayed when required.
-
----
-
-## 🧩 Edge Cases Tested
-
-The application considers:
-
-- Empty search queries
-- Search queries with no matching products
-- Large product datasets
-- Invalid product values
-- Missing product images
-- Boundary pagination cases
-- Very long search input
-
----
-
-## ⚖️ Trade-offs
-
-### Advantages
-
-- Simple architecture
-- Fast client-side filtering
-- Easy to maintain
-- No backend required
-- Handles 5,000 records efficiently
-- Responsive across devices
-
-### Trade-offs
-
-- Product data is generated on the client side
-- Product images use external image URLs
-- A real production application would normally use a backend/database
-- Very large datasets beyond the current requirement may require server-side pagination
-
----
-
-## ⚙️ Configuration
-
-Application settings are maintained separately in:
-
-```text
-config.js
-```
-
-Important settings include:
-
-```javascript
-PRODUCTS_PER_PAGE
-TOTAL_PRODUCTS
-MAX_SEARCH_LENGTH
-DEFAULT_SORT
-```
-
-This keeps configuration values outside the main application logic.
-
----
-
-## 🚀 Run the Project
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-Run tests:
+Run tests with:
 
 ```bash
 npm test
-```
-
-Create a production build:
-
-```bash
-npm run build
-```
-
-Preview the production build:
-
-```bash
-npm run preview
-```
-
----
-
-## 🎯 Conclusion
-
-ShopZone demonstrates how a responsive e-commerce catalogue can be designed using semantic HTML, CSS Grid, Flexbox, and JavaScript while efficiently handling **5,000 product records**.
-
-The project also includes automated tests, input validation, error handling, performance measurement, security considerations, and responsive design practices.
