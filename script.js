@@ -4,14 +4,14 @@
 // ASYNCHRONOUS API CATALOGUE
 // =====================================================
 
-import { CONFIG } from "./config.js";
+import { CONFIG } from "@config";
 
 import {
     fetchAllCharacters,
     normalizeCharacter,
     createStressDataset,
     getSafeSearchValue
-} from "./api.js";
+} from "@api";
 
 
 // =====================================================

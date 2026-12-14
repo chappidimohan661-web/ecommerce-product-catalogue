@@ -1,12 +1,10 @@
-# 🛍️ ShopZone – Day 14 Task 2
+# 🛍️ ShopZone – Day 15 Task
 
-## Aesthetic CSS Micro-effects – E-commerce Product Catalogue
+## Vite Configuration Environments – E-commerce Product Catalogue
 
 ShopZone is a responsive and interactive e-commerce product catalogue built using **HTML5, CSS3, Vanilla JavaScript, Vite and the Rick and Morty REST API**.
 
-The application asynchronously fetches character data from a public API and processes the data into a large catalogue containing **10,000 records** for performance testing.
-
-Day 14 Task 2 improves the catalogue with **aesthetic CSS micro-effects, loading transitions, skeleton screens, toast notifications and interactive UI feedback**.
+Day 15 upgrades the application with **Vite configuration environments, absolute imports, build optimization, asset processing and 15,000-record performance testing**.
 
 ---
 
@@ -16,174 +14,180 @@ Day 14 Task 2 improves the catalogue with **aesthetic CSS micro-effects, loading
 - CSS3
 - Vanilla JavaScript
 - Fetch API
-- Rick and Morty API
+- Rick and Morty REST API
 - Vite
 - Vitest
 - GitHub Actions
 
 ---
 
-## ✨ Day 14 Task 2 Features
+## ✨ Day 15 Features
 
 - Asynchronous API data fetching
 - Rick and Morty public REST API
-- Fetches all available character records
-- Processes records into 10,000 records
+- Processes 15,000 catalogue records
 - Real-time search
 - Status filtering
 - Species filtering
 - Sorting
 - Pagination
-- Dynamic product/character cards
+- Dynamic catalogue cards
 - API record count
 - Processed record count
 - Fetch performance timing
 - Render performance timing
 - Loading overlay
-- Loading progress messages
-- Skeleton loading cards
-- Shimmer loading animation
-- Custom toast notifications
-- Success notifications
-- Error notifications
-- Warning notifications
-- Product card hover effects
-- Image hover animations
-- Pagination micro-interactions
-- Smooth scrolling
-- Empty state
-- Input validation
-- Safe DOM rendering
-- Safe HTTPS image validation
+- Skeleton loading
+- Toast notifications
+- CSS micro-interactions
 - Responsive design
-- Lazy-loaded images
+- Input validation
+- Error handling
+- Edge-case handling
+- Safe DOM rendering
+- HTTPS image validation
 - Accessibility support
 - Reduced-motion support
 
 ---
 
-## 🎨 Aesthetic CSS Micro-effects
+## ⚙️ Vite Configuration
 
-The catalogue includes subtle visual effects to improve the user experience.
+Day 15 introduces a dedicated `vite.config.js` file.
 
-### Loading Effects
+The configuration provides:
 
-- Animated loading overlay
-- Loading spinner
-- Skeleton cards
-- Shimmer animation
-- Dynamic loading progress messages
-
-### Product Card Effects
-
-- Card hover lift
-- Smooth border transition
-- Image scaling
-- Image reveal animation
-- Content hover movement
-
-### Pagination Effects
-
-- Hover animation
-- Active page styling
-- Button interaction feedback
-- Smooth scrolling
-
-### Toast Notifications
-
-Custom toast notifications are displayed for:
-
-- Successful catalogue loading
-- Empty search results
-- API errors
-- Pagination actions
+- Absolute import aliases
+- Production build configuration
+- ES2020 build target
+- ESBuild minification
+- Optimized asset filenames
+- Hashed JavaScript chunks
+- Hashed asset files
+- Chunk size warning configuration
+- Development server configuration
 
 ---
 
-## 📊 Performance
+## 📦 Absolute Imports
 
-The application displays:
+The project uses Vite aliases to simplify module imports.
 
-- **API Records** – Number of records received from the API
-- **Processed Records** – 10,000 records used for performance testing
-- **Fetch Time** – Time taken to fetch API data
-- **Render Time** – Time taken to render catalogue data
+Examples:
 
-The application is designed to handle **10,000 processed records** efficiently using:
+```javascript
+import { CONFIG } from "@config";
+import {
+    fetchAllCharacters,
+    normalizeCharacter,
+    createStressDataset,
+    getSafeSearchValue
+} from "@api";
 
+This avoids repeatedly using relative paths such as:
+./config.js
+./api.js
+
+🌍 Environment Configuration
+Project settings are maintained outside the main JavaScript logic using .env.
+VITE_API_BASE_URL=https://rickandmortyapi.com/api
+VITE_TARGET_RECORDS=15000
+VITE_RECORDS_PER_PAGE=12
+VITE_MAX_SEARCH_LENGTH=100
+
+The target dataset size can therefore be changed without modifying the main application logic.
+📊 15,000 Record Performance
+The application is configured to process:
+
+15,000 records
+
+The performance dashboard displays:
+- API Records
+- Processed Records
+- Fetch Time
+- Render Time
+The application uses:
 - Pagination
 - DocumentFragment
 - Lazy-loaded images
-- Client-side filtering
-- Efficient DOM rendering
-
----
-
-## 🔐 Security Considerations
-
-- No API key or secret is required.
-- User search input is length-limited.
-- Dynamic content uses safe DOM methods such as `textContent`.
-- Image URLs are accepted only when using HTTPS.
-- Environment-based configuration is used.
-- No sensitive API credentials are stored.
-- No `eval()` or dynamically executed code is used.
-
----
-
-## ♿ Accessibility
-
+- Efficient filtering
+- Client-side processing
+to handle the large dataset efficiently.
+🎨 User Interface
+The catalogue includes:
+Loading Effects
+- Loading overlay
+- Animated spinner
+- Skeleton cards
+- Shimmer animation
+- Loading progress messages
+Product Card Effects
+- Hover lift
+- Image scaling
+- Image reveal
+- Smooth transitions
+Toast Notifications
+- Success messages
+- Error messages
+- Warning messages
+- Pagination feedback
+🔐 Security
 The project includes:
-
+- No API keys or secrets
+- Search input length validation
+- Safe DOM manipulation using textContent
+- HTTPS image URL validation
+- Environment-based configuration
+- No eval()
+- No dynamically executed code
+- No sensitive credentials stored in the project
+♿ Accessibility
+Accessibility features include:
 - Semantic HTML
 - Accessible form controls
 - ARIA attributes
 - Keyboard-friendly controls
-- Lazy-loaded images
 - Accessible toast notifications
+- Lazy-loaded images
 - Reduced-motion support
-
-Users who prefer reduced motion receive simplified animations.
-
----
-
-## 🧪 Testing
-
+🧪 Testing
 Vitest is used for automated testing.
 
 Tests cover:
-
 - API character normalization
-- 10,000-record dataset generation
+- 15,000-record dataset generation
 - Empty API data handling
 - Search input length validation
 - Non-string input handling
-- Search input trimming and lowercase conversion
+- Search input trimming
+- Lowercase search conversion
+- Large dataset validation
+Final Test Result
+7 / 7 tests passed
 
-Run tests with:
-
-```bash
+Run tests:
 npm test
+
 🏗️ Production Build
 The production build was verified successfully using:
 npm run build
 
-The optimized production files are generated inside the dist directory.
-⚙️ Configuration
-Application settings are maintained outside the main JavaScript logic using environment variables.
-VITE_API_BASE_URL=https://rickandmortyapi.com/api
-VITE_TARGET_RECORDS=10000
-VITE_RECORDS_PER_PAGE=12
-VITE_MAX_SEARCH_LENGTH=100
+The Vite production build generates optimized files inside the dist directory.
 
+Build optimization includes:
+- ESBuild minification
+- ES2020 target
+- Hashed assets
+- Optimized JavaScript output
+- Production-ready asset processing
 🚀 Run the Project
 Install dependencies:
 npm install
 
-Start the development server:
+Start development server:
 npm run dev
 
-Run automated tests:
+Run tests:
 npm test
 
 Create production build:
@@ -197,6 +201,7 @@ ecommerce-product-catalogue/
 ├── script.js
 ├── api.js
 ├── config.js
+├── vite.config.js
 ├── .env
 ├── .gitignore
 ├── package.json
@@ -212,13 +217,15 @@ ecommerce-product-catalogue/
 🔄 Application Flow
 User Opens Website
         ↓
+Vite Development / Production Environment
+        ↓
 Loading Overlay
         ↓
 Fetch Rick and Morty API
         ↓
 Normalize API Records
         ↓
-Create 10,000 Records
+Create 15,000 Records
         ↓
 Prepare Filters
         ↓
@@ -228,57 +235,48 @@ Search / Filter / Sort
         ↓
 Pagination
         ↓
+Performance Measurement
+        ↓
 Toast Feedback
 
 ⚖️ Trade-offs
 Advantages
-- Lightweight Vanilla JavaScript
-- No framework dependency
-- No API key required
+- Vite-based development workflow
+- Absolute imports
+- Optimized production build
+- Environment-based configuration
+- 15,000-record performance testing
 - Responsive interface
-- Efficient pagination
 - Reusable API functions
-- User-friendly feedback
-- Accessible animations
-- Easy to maintain
+- Automated tests
+- Easy maintenance
 Trade-offs
-- The public API contains fewer unique characters than 10,000.
-- The application creates a 10,000-record processed dataset using API-derived records.
-- The 10,000 records are used for performance and large-dataset testing.
-- Client-side filtering keeps the processed dataset in browser memory.
+- The public API contains fewer unique characters than 15,000.
+- API-derived records are reused to create the 15,000-record stress dataset.
+- Client-side filtering keeps records in browser memory.
+- Large datasets require additional browser memory.
 - CSS animations add a small amount of rendering work.
 📝 Design Notes
-The micro-effects were designed to improve usability without distracting the user.
+The project keeps configuration separate from application logic.
 
-The design follows these principles:
-- Keep animations short and subtle.
-- Provide visual feedback for important actions.
-- Avoid excessive notifications.
-- Maintain readable content.
-- Preserve accessibility.
-- Prefer CSS transitions where possible.
-- Avoid unnecessary JavaScript animations.
-- Keep large-dataset rendering efficient.
-📌 Day 14 Task 2 Summary
-Day 14 Task 2 upgraded the ShopZone e-commerce product catalogue with aesthetic CSS micro-effects and interactive user feedback while maintaining the 10,000-record performance requirement.
+The interface uses subtle animations to provide feedback without distracting users.
 
-The final application includes:
-- Asynchronous API processing
-- Loading transitions
-- Skeleton loading
-- Toast notifications
-- Product card micro-interactions
-- Search and filtering
-- Sorting
-- Pagination
-- Performance monitoring
-- Security checks
-- Automated testing
-- Production build support
-- Responsive design
-- Accessibility support
+The Day 15 design focuses on:
+- Clean module structure
+- Reusable imports
+- Environment-based settings
+- Efficient rendering
+- Production optimization
+- Accessibility
+- Security
+- Maintainability
+📌 Day 15 Summary
+Day 15 upgraded the ShopZone e-commerce product catalogue with Vite configuration environments, absolute imports, build optimization, asset processing and 15,000-record performance testing.
 Final Status
-10,000 records handled successfully
-6 / 6 tests passed
+15,000 records handled successfully
+7 / 7 tests passed
 Production build successful
-Day 14 Task 2 completed
+Vite configuration implemented
+Absolute imports implemented
+Environment configuration implemented
+Day 15 Task completed successfully

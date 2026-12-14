@@ -1,64 +1,80 @@
 // =====================================================
-// SHOPZONE - DAY 14
+// SHOPZONE - DAY 15
 // ASYNC API FUNCTIONS
 // =====================================================
 
-import { CONFIG } from "./config.js";
+import { CONFIG } from "@config";
 
 
-// -----------------------------------------------------
-// Fetch one API page
-// -----------------------------------------------------
+// =====================================================
+// FETCH ONE API PAGE
+// =====================================================
 
 export async function fetchApiPage(url, signal) {
 
     const response = await fetch(url, {
         method: "GET",
+
         headers: {
             Accept: "application/json"
         },
+
         signal
     });
 
+
     if (!response.ok) {
+
         throw new Error(
             `API request failed: ${response.status} ${response.statusText}`
         );
     }
 
+
     const data = await response.json();
+
 
     if (
         !data ||
         !Array.isArray(data.results) ||
         !data.info
     ) {
-        throw new Error("Invalid API response received.");
+
+        throw new Error(
+            "Invalid API response received."
+        );
     }
+
 
     return data;
 }
 
 
-// -----------------------------------------------------
-// Fetch all API characters
-// -----------------------------------------------------
+// =====================================================
+// FETCH ALL API CHARACTERS
+// =====================================================
 
 export async function fetchAllCharacters() {
 
-    const controller = new AbortController();
+    const controller =
+        new AbortController();
 
-    const timeout = setTimeout(() => {
-        controller.abort();
-    }, 30000);
+
+    const timeout =
+        setTimeout(() => {
+
+            controller.abort();
+
+        }, 30000);
 
 
     try {
 
-        const firstPage = await fetchApiPage(
-            `${CONFIG.API_BASE_URL}/character`,
-            controller.signal
-        );
+        const firstPage =
+            await fetchApiPage(
+                `${CONFIG.API_BASE_URL}/character`,
+                controller.signal
+            );
 
 
         const allCharacters = [
@@ -66,21 +82,26 @@ export async function fetchAllCharacters() {
         ];
 
 
-        let nextUrl = firstPage.info.next;
+        let nextUrl =
+            firstPage.info.next;
 
 
         while (nextUrl) {
 
-            const page = await fetchApiPage(
-                nextUrl,
-                controller.signal
-            );
+            const page =
+                await fetchApiPage(
+                    nextUrl,
+                    controller.signal
+                );
+
 
             allCharacters.push(
                 ...page.results
             );
 
-            nextUrl = page.info.next;
+
+            nextUrl =
+                page.info.next;
         }
 
 
@@ -89,16 +110,18 @@ export async function fetchAllCharacters() {
     } finally {
 
         clearTimeout(timeout);
-
     }
 }
 
 
-// -----------------------------------------------------
-// Convert API character into catalogue record
-// -----------------------------------------------------
+// =====================================================
+// NORMALIZE API CHARACTER
+// =====================================================
 
-export function normalizeCharacter(character, index) {
+export function normalizeCharacter(
+    character,
+    index
+) {
 
     return {
 
@@ -106,78 +129,104 @@ export function normalizeCharacter(character, index) {
 
         apiId: character.id,
 
-        name: character.name || "Unknown",
+        name:
+            character.name ||
+            "Unknown",
 
-        status: character.status || "unknown",
+        status:
+            character.status ||
+            "unknown",
 
-        species: character.species || "Unknown",
+        species:
+            character.species ||
+            "Unknown",
 
-        gender: character.gender || "Unknown",
+        gender:
+            character.gender ||
+            "Unknown",
 
         location:
             character.location?.name ||
             "Unknown",
 
         image:
-            character.image || "",
+            character.image ||
+            "",
 
         apiUrl:
-            character.url || ""
+            character.url ||
+            ""
 
     };
 }
 
 
-// -----------------------------------------------------
-// Create 10,000 processed records
-// -----------------------------------------------------
+// =====================================================
+// CREATE LARGE DATASET
+// DAY 15 - 15,000 RECORDS
+// =====================================================
 
 export function createStressDataset(
     records,
     targetCount = CONFIG.TARGET_RECORDS
 ) {
 
-    if (!Array.isArray(records) || records.length === 0) {
+    if (
+        !Array.isArray(records) ||
+        records.length === 0
+    ) {
+
         throw new Error(
             "Cannot create dataset from empty API records."
         );
     }
 
 
-    const target = Math.max(
-        1,
-        Math.floor(targetCount)
-    );
+    const target =
+        Math.max(
+            1,
+            Math.floor(targetCount)
+        );
 
 
-    const dataset = new Array(target);
+    const dataset =
+        new Array(target);
 
 
-    for (let index = 0; index < target; index++) {
+    for (
+        let index = 0;
+        index < target;
+        index++
+    ) {
 
         const source =
-            records[index % records.length];
+            records[
+                index % records.length
+            ];
 
 
         const copyNumber =
-            Math.floor(index / records.length);
+            Math.floor(
+                index / records.length
+            );
 
 
         dataset[index] = {
 
             ...source,
 
-            id: index + 1,
+            id:
+                index + 1,
 
             displayName:
                 copyNumber === 0
                     ? source.name
                     : `${source.name} #${copyNumber + 1}`,
 
-            sourceRecordId: source.id
+            sourceRecordId:
+                source.id
 
         };
-
     }
 
 
@@ -185,16 +234,19 @@ export function createStressDataset(
 }
 
 
-// -----------------------------------------------------
-// Safe search input
-// -----------------------------------------------------
+// =====================================================
+// SAFE SEARCH INPUT
+// =====================================================
 
 export function getSafeSearchValue(
     value,
     maxLength = CONFIG.MAX_SEARCH_LENGTH
 ) {
 
-    if (typeof value !== "string") {
+    if (
+        typeof value !== "string"
+    ) {
+
         return "";
     }
 
@@ -203,5 +255,4 @@ export function getSafeSearchValue(
         .trim()
         .slice(0, maxLength)
         .toLowerCase();
-
 }

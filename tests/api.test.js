@@ -1,13 +1,22 @@
+// =====================================================
+// SHOPZONE - DAY 15
+// API FUNCTION TESTS
+// =====================================================
+
 import { describe, test, expect } from "vitest";
 
 import {
     normalizeCharacter,
     createStressDataset,
     getSafeSearchValue
-} from "../api.js";
+} from "@api";
 
 
-describe("Day 14 API Functions", () => {
+// =====================================================
+// TESTS
+// =====================================================
+
+describe("Day 15 API Functions", () => {
 
     test("should normalize API character data", () => {
 
@@ -17,16 +26,24 @@ describe("Day 14 API Functions", () => {
             status: "Alive",
             species: "Human",
             gender: "Male",
+
             location: {
                 name: "Earth"
             },
-            image: "https://example.com/rick.png",
-            url: "https://example.com/api/character/1"
+
+            image:
+                "https://example.com/rick.png",
+
+            url:
+                "https://example.com/api/character/1"
         };
 
 
         const result =
-            normalizeCharacter(character, 0);
+            normalizeCharacter(
+                character,
+                0
+            );
 
 
         expect(result.id).toBe(1);
@@ -47,9 +64,10 @@ describe("Day 14 API Functions", () => {
     });
 
 
-    test("should create exactly 10,000 records", () => {
+    test("should create exactly 15,000 records", () => {
 
         const records = [
+
             {
                 id: 1,
                 apiId: 1,
@@ -58,9 +76,12 @@ describe("Day 14 API Functions", () => {
                 species: "Human",
                 gender: "Male",
                 location: "Earth",
-                image: "https://example.com/rick.png",
-                apiUrl: "https://example.com/1"
+                image:
+                    "https://example.com/rick.png",
+                apiUrl:
+                    "https://example.com/1"
             },
+
             {
                 id: 2,
                 apiId: 2,
@@ -69,8 +90,10 @@ describe("Day 14 API Functions", () => {
                 species: "Human",
                 gender: "Male",
                 location: "Earth",
-                image: "https://example.com/morty.png",
-                apiUrl: "https://example.com/2"
+                image:
+                    "https://example.com/morty.png",
+                apiUrl:
+                    "https://example.com/2"
             }
         ];
 
@@ -78,11 +101,12 @@ describe("Day 14 API Functions", () => {
         const result =
             createStressDataset(
                 records,
-                10000
+                15000
             );
 
 
-        expect(result).toHaveLength(10000);
+        expect(result)
+            .toHaveLength(15000);
     });
 
 
@@ -90,7 +114,10 @@ describe("Day 14 API Functions", () => {
 
         expect(() => {
 
-            createStressDataset([], 10000);
+            createStressDataset(
+                [],
+                15000
+            );
 
         }).toThrow();
     });
@@ -109,7 +136,8 @@ describe("Day 14 API Functions", () => {
             );
 
 
-        expect(result).toHaveLength(100);
+        expect(result)
+            .toHaveLength(100);
     });
 
 
@@ -141,6 +169,42 @@ describe("Day 14 API Functions", () => {
 
         expect(result)
             .toBe("rick sanchez");
+    });
+
+
+    test("should create a valid 15,000 record dataset", () => {
+
+        const records = [
+
+            {
+                id: 1,
+                apiId: 1,
+                name: "Test Character",
+                status: "Alive",
+                species: "Human",
+                gender: "Male",
+                location: "Earth",
+                image: "",
+                apiUrl: ""
+            }
+        ];
+
+
+        const result =
+            createStressDataset(
+                records,
+                15000
+            );
+
+
+        expect(result.length)
+            .toBe(15000);
+
+        expect(result[0].id)
+            .toBe(1);
+
+        expect(result[14999].id)
+            .toBe(15000);
     });
 
 });
