@@ -1,7 +1,7 @@
 // =====================================================
-// SHOPZONE - DAY 14
-// AESTHETIC CSS MICRO-EFFECTS
-// ASYNCHRONOUS API CATALOGUE
+// SHOPZONE - DAY 16 TASK 1
+// STATE PERSISTENCE - LOCAL STORAGE
+// 20,000 RECORDS
 // =====================================================
 
 import { CONFIG } from "@config";
@@ -15,6 +15,17 @@ import {
 
 
 // =====================================================
+// STORAGE KEYS
+// =====================================================
+
+const STORAGE_KEYS = {
+    FILTERS: "shopzone_filters_v1",
+    BOOKMARKS: "shopzone_bookmarks_v1",
+    PAGE: "shopzone_page_v1"
+};
+
+
+// =====================================================
 // APPLICATION STATE
 // =====================================================
 
@@ -25,7 +36,8 @@ const state = {
     isLoading: false,
     apiRecordCount: 0,
     fetchDuration: 0,
-    renderDuration: 0
+    renderDuration: 0,
+    bookmarks: new Set()
 };
 
 
@@ -75,11 +87,6 @@ const emptyState =
 const pagination =
     document.getElementById("pagination");
 
-
-// =====================================================
-// TASK 2 MICRO-EFFECT DOM ELEMENTS
-// =====================================================
-
 const loadingOverlay =
     document.getElementById("loadingOverlay");
 
@@ -95,10 +102,216 @@ const toastContainer =
 // =====================================================
 
 function getTime(startTime) {
-
     return Number(
         (performance.now() - startTime).toFixed(2)
     );
+}
+
+
+// =====================================================
+// STORAGE HELPERS
+// =====================================================
+
+function loadStorage(key, fallback) {
+    try {
+        const value = localStorage.getItem(key);
+
+        if (!value) {
+            return fallback;
+        }
+
+        return JSON.parse(value);
+
+    } catch (error) {
+        console.warn(
+            `Unable to read storage key: ${key}`,
+            error
+        );
+
+        return fallback;
+    }
+}
+
+
+function saveStorage(key, value) {
+    try {
+        localStorage.setItem(
+            key,
+            JSON.stringify(value)
+        );
+
+        return true;
+
+    } catch (error) {
+        console.warn(
+            `Unable to save storage key: ${key}`,
+            error
+        );
+
+        return false;
+    }
+}
+
+
+// =====================================================
+// LOAD PERSISTED STATE
+// =====================================================
+
+function loadPersistedState() {
+
+    const savedFilters =
+        loadStorage(
+            STORAGE_KEYS.FILTERS,
+            {}
+        );
+
+    const savedBookmarks =
+        loadStorage(
+            STORAGE_KEYS.BOOKMARKS,
+            []
+        );
+
+    const savedPage =
+        loadStorage(
+            STORAGE_KEYS.PAGE,
+            1
+        );
+
+
+    if (
+        typeof savedFilters.search === "string"
+    ) {
+        searchInput.value =
+            savedFilters.search.slice(
+                0,
+                CONFIG.MAX_SEARCH_LENGTH
+            );
+    }
+
+
+    if (
+        typeof savedFilters.status === "string"
+    ) {
+        statusFilter.value =
+            savedFilters.status;
+    }
+
+
+    if (
+        typeof savedFilters.species === "string"
+    ) {
+        state.savedSpecies =
+            savedFilters.species;
+    }
+
+
+    if (
+        typeof savedFilters.sort === "string"
+    ) {
+        sortSelect.value =
+            savedFilters.sort;
+    }
+
+
+    if (Array.isArray(savedBookmarks)) {
+
+        state.bookmarks =
+            new Set(
+                savedBookmarks
+                    .filter(
+                        id =>
+                            Number.isInteger(id) &&
+                            id > 0
+                    )
+            );
+    }
+
+
+    if (
+        Number.isInteger(savedPage) &&
+        savedPage > 0
+    ) {
+        state.currentPage =
+            savedPage;
+    }
+}
+
+
+// =====================================================
+// SAVE FILTER STATE
+// =====================================================
+
+function saveFilterState() {
+
+    saveStorage(
+        STORAGE_KEYS.FILTERS,
+        {
+            search:
+                getSafeSearchValue(
+                    searchInput.value
+                ),
+
+            status:
+                statusFilter.value,
+
+            species:
+                speciesFilter.value,
+
+            sort:
+                sortSelect.value
+        }
+    );
+}
+
+
+// =====================================================
+// SAVE BOOKMARKS
+// =====================================================
+
+function saveBookmarks() {
+
+    saveStorage(
+        STORAGE_KEYS.BOOKMARKS,
+        [...state.bookmarks]
+    );
+}
+
+
+// =====================================================
+// SAVE CURRENT PAGE
+// =====================================================
+
+function saveCurrentPage() {
+
+    saveStorage(
+        STORAGE_KEYS.PAGE,
+        state.currentPage
+    );
+}
+
+
+// =====================================================
+// RESTORE SPECIES AFTER OPTIONS LOAD
+// =====================================================
+
+function restoreSpeciesFilter() {
+
+    if (!state.savedSpecies) {
+        return;
+    }
+
+    const exists =
+        [...speciesFilter.options]
+            .some(
+                option =>
+                    option.value ===
+                    state.savedSpecies
+            );
+
+    if (exists) {
+        speciesFilter.value =
+            state.savedSpecies;
+    }
 }
 
 
@@ -108,7 +321,8 @@ function getTime(startTime) {
 
 function showStatus(message, type = "info") {
 
-    statusMessage.textContent = message;
+    statusMessage.textContent =
+        message;
 
     statusMessage.className =
         `status-message ${type}`;
@@ -119,7 +333,9 @@ function showStatus(message, type = "info") {
 // LOADING OVERLAY
 // =====================================================
 
-function showLoading(message = "Preparing 10,000 records...") {
+function showLoading(
+    message = "Preparing 20,000 records..."
+) {
 
     showStatus(
         "Loading API data. Please wait...",
@@ -133,12 +349,15 @@ function showLoading(message = "Preparing 10,000 records...") {
     pagination.innerHTML = "";
 
     if (loadingProgress) {
-        loadingProgress.textContent = message;
+        loadingProgress.textContent =
+            message;
     }
 
     if (loadingOverlay) {
 
-        loadingOverlay.classList.add("active");
+        loadingOverlay.classList.add(
+            "active"
+        );
 
         loadingOverlay.setAttribute(
             "aria-hidden",
@@ -151,7 +370,8 @@ function showLoading(message = "Preparing 10,000 records...") {
 function updateLoadingMessage(message) {
 
     if (loadingProgress) {
-        loadingProgress.textContent = message;
+        loadingProgress.textContent =
+            message;
     }
 }
 
@@ -162,7 +382,9 @@ function hideLoading() {
         return;
     }
 
-    loadingOverlay.classList.remove("active");
+    loadingOverlay.classList.remove(
+        "active"
+    );
 
     loadingOverlay.setAttribute(
         "aria-hidden",
@@ -187,10 +409,16 @@ function showSkeletonCards(count = 8) {
         document.createDocumentFragment();
 
 
-    for (let index = 0; index < count; index++) {
+    for (
+        let index = 0;
+        index < count;
+        index++
+    ) {
 
         const card =
-            document.createElement("article");
+            document.createElement(
+                "article"
+            );
 
         card.className =
             "product-card skeleton-card";
@@ -239,24 +467,20 @@ function showSkeletonCards(count = 8) {
 
 
         content.appendChild(title);
-
         content.appendChild(lineOne);
-
         content.appendChild(lineTwo);
-
         content.appendChild(lineThree);
 
-
         card.appendChild(image);
-
         card.appendChild(content);
-
 
         fragment.appendChild(card);
     }
 
 
-    productGrid.appendChild(fragment);
+    productGrid.appendChild(
+        fragment
+    );
 }
 
 
@@ -291,10 +515,13 @@ function showToast(
 
     if (type === "success") {
         icon.textContent = "✓";
+
     } else if (type === "error") {
         icon.textContent = "!";
+
     } else if (type === "warning") {
         icon.textContent = "⚠";
+
     } else {
         icon.textContent = "i";
     }
@@ -328,44 +555,32 @@ function showToast(
 
     closeButton.addEventListener(
         "click",
-        () => {
-
-            removeToast(toast);
-
-        }
+        () => removeToast(toast)
     );
 
 
     toast.appendChild(icon);
-
     toast.appendChild(messageElement);
-
     toast.appendChild(closeButton);
-
 
     toastContainer.appendChild(toast);
 
 
     requestAnimationFrame(() => {
-
         toast.classList.add("show");
-
     });
 
 
     const timeoutId =
-        setTimeout(() => {
-
-            removeToast(toast);
-
-        }, duration);
+        setTimeout(
+            () => removeToast(toast),
+            duration
+        );
 
 
     toast.addEventListener(
         "mouseenter",
-        () => {
-            clearTimeout(timeoutId);
-        },
+        () => clearTimeout(timeoutId),
         { once: true }
     );
 }
@@ -377,17 +592,14 @@ function removeToast(toast) {
         return;
     }
 
-
     toast.classList.remove("show");
 
     toast.classList.add("hide");
 
-
-    setTimeout(() => {
-
-        toast.remove();
-
-    }, 250);
+    setTimeout(
+        () => toast.remove(),
+        250
+    );
 }
 
 
@@ -402,19 +614,16 @@ function showError(error) {
         error
     );
 
-
     productGrid.innerHTML = "";
 
     emptyState.hidden = true;
 
     pagination.innerHTML = "";
 
-
     showStatus(
         "Unable to load API data. Please refresh and try again.",
         "error"
     );
-
 
     showToast(
         "Unable to load catalogue data.",
@@ -435,19 +644,15 @@ function getSafeImageUrl(url) {
         const parsedUrl =
             new URL(url);
 
-
         if (
             parsedUrl.protocol !== "https:"
         ) {
-
             return "";
         }
-
 
         return parsedUrl.href;
 
     } catch {
-
         return "";
     }
 }
@@ -467,7 +672,7 @@ function createApiCard(record) {
 
 
     // -------------------------------------------------
-    // Image
+    // IMAGE
     // -------------------------------------------------
 
     const imageContainer =
@@ -524,7 +729,7 @@ function createApiCard(record) {
 
 
     // -------------------------------------------------
-    // Content
+    // CONTENT
     // -------------------------------------------------
 
     const content =
@@ -534,12 +739,115 @@ function createApiCard(record) {
         "product-content";
 
 
+    // -------------------------------------------------
+    // TITLE + BOOKMARK
+    // -------------------------------------------------
+
+    const titleRow =
+        document.createElement("div");
+
+    titleRow.className =
+        "product-title-row";
+
+
     const title =
         document.createElement("h3");
 
     title.textContent =
         record.displayName;
 
+
+    const bookmarkButton =
+        document.createElement("button");
+
+    bookmarkButton.type = "button";
+
+    bookmarkButton.className =
+        "bookmark-button";
+
+    bookmarkButton.setAttribute(
+        "aria-label",
+        state.bookmarks.has(record.id)
+            ? "Remove bookmark"
+            : "Add bookmark"
+    );
+
+
+    const updateBookmarkButton = () => {
+
+        const bookmarked =
+            state.bookmarks.has(record.id);
+
+        bookmarkButton.textContent =
+            bookmarked
+                ? "★"
+                : "☆";
+
+        bookmarkButton.classList.toggle(
+            "bookmarked",
+            bookmarked
+        );
+
+        bookmarkButton.setAttribute(
+            "aria-label",
+            bookmarked
+                ? "Remove bookmark"
+                : "Add bookmark"
+        );
+    };
+
+
+    updateBookmarkButton();
+
+
+    bookmarkButton.addEventListener(
+        "click",
+        () => {
+
+            if (
+                state.bookmarks.has(
+                    record.id
+                )
+            ) {
+
+                state.bookmarks.delete(
+                    record.id
+                );
+
+                showToast(
+                    "Bookmark removed.",
+                    "info",
+                    1800
+                );
+
+            } else {
+
+                state.bookmarks.add(
+                    record.id
+                );
+
+                showToast(
+                    "Bookmark saved.",
+                    "success",
+                    1800
+                );
+            }
+
+
+            saveBookmarks();
+
+            updateBookmarkButton();
+        }
+    );
+
+
+    titleRow.appendChild(title);
+    titleRow.appendChild(bookmarkButton);
+
+
+    // -------------------------------------------------
+    // API ID
+    // -------------------------------------------------
 
     const apiId =
         document.createElement("p");
@@ -550,6 +858,10 @@ function createApiCard(record) {
     apiId.textContent =
         `API ID: ${record.apiId}`;
 
+
+    // -------------------------------------------------
+    // DETAILS
+    // -------------------------------------------------
 
     const details =
         document.createElement("div");
@@ -580,14 +892,12 @@ function createApiCard(record) {
 
 
     details.appendChild(status);
-
     details.appendChild(species);
-
     details.appendChild(location);
 
 
     // -------------------------------------------------
-    // Source
+    // SOURCE
     // -------------------------------------------------
 
     const source =
@@ -600,22 +910,14 @@ function createApiCard(record) {
         "Source: Rick and Morty API";
 
 
-    content.appendChild(title);
-
+    content.appendChild(titleRow);
     content.appendChild(apiId);
-
     content.appendChild(details);
-
     content.appendChild(source);
 
 
-    card.appendChild(
-        imageContainer
-    );
-
-    card.appendChild(
-        content
-    );
+    card.appendChild(imageContainer);
+    card.appendChild(content);
 
 
     return card;
@@ -635,7 +937,6 @@ function populateSpeciesFilter(records) {
     records.forEach(record => {
 
         if (record.species) {
-
             speciesSet.add(
                 record.species
             );
@@ -677,12 +978,13 @@ function populateSpeciesFilter(records) {
 
         option.textContent = species;
 
-
         speciesFilter.appendChild(
             option
         );
-
     });
+
+
+    restoreSpeciesFilter();
 }
 
 
@@ -718,7 +1020,9 @@ function applyFilters() {
                     !searchValue ||
                     record.name
                         .toLowerCase()
-                        .includes(searchValue);
+                        .includes(
+                            searchValue
+                        );
 
 
                 const matchesStatus =
@@ -738,7 +1042,6 @@ function applyFilters() {
                     matchesStatus &&
                     matchesSpecies
                 );
-
             }
         );
 
@@ -751,7 +1054,9 @@ function applyFilters() {
 
         results.sort(
             (a, b) =>
-                a.name.localeCompare(b.name)
+                a.name.localeCompare(
+                    b.name
+                )
         );
 
     } else if (
@@ -760,7 +1065,9 @@ function applyFilters() {
 
         results.sort(
             (a, b) =>
-                b.name.localeCompare(a.name)
+                b.name.localeCompare(
+                    a.name
+                )
         );
 
     } else if (
@@ -793,6 +1100,10 @@ function applyFilters() {
 
     state.currentPage = 1;
 
+    saveCurrentPage();
+
+    saveFilterState();
+
 
     const filterDuration =
         getTime(startTime);
@@ -807,7 +1118,6 @@ function applyFilters() {
             `No records found • Filter completed in ${filterDuration} ms`,
             "error"
         );
-
 
         showToast(
             "No matching records found.",
@@ -851,14 +1161,11 @@ function renderCatalogue() {
 
         pagination.innerHTML = "";
 
-
         state.renderDuration =
             getTime(startTime);
 
-
         loadTimeElement.textContent =
             `${state.renderDuration} ms`;
-
 
         updatePerformance();
 
@@ -876,7 +1183,7 @@ function renderCatalogue() {
     const totalPages =
         Math.ceil(
             totalRecords /
-            recordsPerPage
+                recordsPerPage
         );
 
 
@@ -887,6 +1194,8 @@ function renderCatalogue() {
 
         state.currentPage =
             totalPages;
+
+        saveCurrentPage();
     }
 
 
@@ -971,9 +1280,11 @@ function renderPagination(totalPages) {
 
             button.type = "button";
 
-            button.textContent = text;
+            button.textContent =
+                text;
 
-            button.disabled = disabled;
+            button.disabled =
+                disabled;
 
             button.className =
                 "pagination-button";
@@ -997,6 +1308,7 @@ function renderPagination(totalPages) {
                     state.currentPage =
                         page;
 
+                    saveCurrentPage();
 
                     renderCatalogue();
 
@@ -1238,7 +1550,7 @@ async function loadApiData() {
 
 
         // ---------------------------------------------
-        // CREATE 10,000 RECORDS
+        // CREATE 20,000 RECORDS
         // ---------------------------------------------
 
         updateLoadingMessage(
@@ -1274,15 +1586,16 @@ async function loadApiData() {
 
 
         // ---------------------------------------------
-        // RENDER
+        // RESTORE SAVED STATE
         // ---------------------------------------------
 
         updateLoadingMessage(
-            "Rendering catalogue..."
+            "Restoring saved preferences..."
         );
 
 
-        renderCatalogue();
+        // Re-apply saved filters
+        applyFilters();
 
 
         // ---------------------------------------------
@@ -1307,19 +1620,16 @@ async function loadApiData() {
         state.fetchDuration =
             getTime(startTime);
 
-
         showError(error);
 
     } finally {
 
         state.isLoading = false;
 
-
-        setTimeout(() => {
-
-            hideLoading();
-
-        }, 450);
+        setTimeout(
+            () => hideLoading(),
+            450
+        );
     }
 }
 
@@ -1328,4 +1638,8 @@ async function loadApiData() {
 // APPLICATION START
 // =====================================================
 
+// Load saved filters/bookmarks/page
+loadPersistedState();
+
+// Load API data
 loadApiData();

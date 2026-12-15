@@ -24,7 +24,7 @@ export const CONFIG = {
         Number.isFinite(targetRecords) &&
         targetRecords > 0
             ? targetRecords
-            : 15000,
+            : 20000,
 
     RECORDS_PER_PAGE:
         Number.isFinite(recordsPerPage) &&

@@ -1,10 +1,12 @@
-# 🛍️ ShopZone – Day 15 Tasks
+# 🛍️ ShopZone – Day 15 & Day 16 Tasks
 
 ## E-commerce Product Catalogue
 
 ShopZone is a responsive and interactive e-commerce product catalogue built using **HTML5, CSS3, Vanilla JavaScript, Vite, Vitest and the Rick and Morty REST API**.
 
-Day 15 upgrades the application with **Vite configuration environments, absolute imports, production build optimization, mobile-first responsive layouts, touch-friendly interactions and 15,000-record performance testing**.
+Day 15 upgraded the application with **Vite configuration environments, absolute imports, production build optimization, mobile-first responsive layouts, touch-friendly interactions and large dataset performance testing**.
+
+Day 16 adds **state persistence using localStorage, persistent filters, search input persistence, bookmark persistence, current-page persistence and 20,000-record performance testing**.
 
 ---
 
@@ -18,6 +20,7 @@ Day 15 upgrades the application with **Vite configuration environments, absolute
 - Vite
 - Vitest
 - GitHub Actions
+- localStorage API
 
 ---
 
@@ -87,14 +90,12 @@ import {
     createStressDataset,
     getSafeSearchValue
 } from "@api";
-.
 📱 Day 15 Task 2
 Mobile Breakpoint Layouts
 Day 15 Task 2 focuses on creating a mobile-first responsive catalogue with breakpoint-based layouts and touch-friendly interactions.
 
 The layout starts from a mobile design and progressively expands for tablets, desktops and large desktop screens.
 📐 Mobile-First Breakpoints
-The application uses the following responsive breakpoints:
 Mobile
 Default layout:
 - Single-column product grid
@@ -146,10 +147,93 @@ Touch adaptations include:
 - Minimum 44px interactive controls
 - touch-action: manipulation
 This prevents mobile users from depending on hover interactions.
-📊 15,000 Record Performance
-The application is configured to process:
+📊 Day 16 Task 1
+State Persistence – Local Storage
+Day 16 Task 1 focuses on maintaining application state between page refreshes using browser storage.
 
-15,000 records
+The application now remembers important user interactions instead of resetting everything after a refresh.
+✨ Day 16 Features
+- 20,000-record processing
+- Search input persistence
+- Status filter persistence
+- Species filter persistence
+- Sort selection persistence
+- Bookmark persistence
+- Current page persistence
+- Automatic state restoration
+- Safe localStorage access
+- Storage error handling
+- Bookmark add/remove functionality
+- Persistent bookmark state
+- Performance measurement
+- Large dataset testing
+💾 State Persistence
+The application stores user preferences using localStorage.
+
+Persisted state includes:
+Search
+The search input is saved and restored after refreshing the page.
+Status Filter
+The selected status filter is preserved.
+Species Filter
+The selected species filter is preserved.
+Sort
+The selected sorting option is preserved.
+Bookmarks
+Users can bookmark catalogue records.
+
+Bookmarks remain available after refreshing the page.
+Current Page
+The current pagination page is saved and restored.
+🔑 Storage Keys
+The application uses versioned storage keys:
+shopzone_filters_v1
+shopzone_bookmarks_v1
+shopzone_page_v1
+
+This keeps persisted application state organized and reduces conflicts with unrelated browser storage.
+⭐ Bookmark System
+Each catalogue card includes a bookmark control.
+
+Users can:
+- Add a bookmark
+- Remove a bookmark
+- See bookmarked records using the filled star
+- Keep bookmarks after page refresh
+- Receive toast feedback when bookmark state changes
+Example:
+☆  Not Bookmarked
+
+★  Bookmarked
+
+🔄 State Restoration Flow
+User Opens Website
+        ↓
+Load Saved localStorage State
+        ↓
+Fetch API Records
+        ↓
+Normalize Records
+        ↓
+Create 20,000 Records
+        ↓
+Prepare Filters
+        ↓
+Restore Saved Filters
+        ↓
+Restore Bookmarks
+        ↓
+Restore Current Page
+        ↓
+Render Catalogue
+        ↓
+User Interacts
+        ↓
+Save Updated State
+
+📊 20,000 Record Performance
+The Day 16 application is configured to process:
+20,000 records
 
 The performance dashboard displays:
 - API Records
@@ -166,7 +250,12 @@ The application uses:
 - Status filtering
 - Species filtering
 - Sorting
-The public API provides fewer unique character records than 15,000. Therefore, API records are used as the source dataset and expanded into a 15,000-record stress-testing dataset.
+- Persistent state
+The public Rick and Morty API provides fewer unique character records than 20,000.
+
+Therefore, API records are used as the source dataset and expanded into a 20,000-record stress-testing dataset.
+
+This allows the application to test large client-side datasets without falsely claiming that the public API contains 20,000 unique characters.
 🎨 User Interface
 Loading Effects
 The application includes:
@@ -183,13 +272,16 @@ The catalogue includes:
 - Image reveal
 - Smooth transitions
 - Responsive card layouts
+- Bookmark interaction
 Toast Notifications
 Toast messages provide:
 - Success feedback
 - Error feedback
 - Warning feedback
+- Bookmark feedback
 - Pagination feedback
 - API loading feedback
+- Filter feedback
 🔐 Security
 The project includes:
 - No API keys or secrets
@@ -202,6 +294,10 @@ The project includes:
 - No sensitive credentials stored in the project
 - API error handling
 - Input validation
+- Safe localStorage parsing
+- Validation of persisted bookmark IDs
+- Graceful storage error handling
+Browser storage contains only application preferences and bookmark IDs.
 ♿ Accessibility
 Accessibility features include:
 - Semantic HTML
@@ -213,12 +309,13 @@ Accessibility features include:
 - Reduced-motion support
 - Touch-friendly controls
 - Responsive layouts
+- Accessible bookmark buttons
 🧪 Testing
 Vitest is used for automated testing.
 
 Tests cover:
 - API character normalization
-- 15,000-record dataset generation
+- 20,000-record dataset generation
 - Empty API data handling
 - Search input length validation
 - Non-string input handling
@@ -244,16 +341,16 @@ Build optimization includes:
 - Optimized JavaScript output
 - Production-ready asset processing
 🚀 Run the Project
-Install dependencies:
+Install dependencies
 npm install
 
-Start development server:
+Start development server
 npm run dev
 
-Run tests:
+Run tests
 npm test
 
-Create production build:
+Create production build
 npm run build
 
 📁 Project Structure
@@ -277,10 +374,12 @@ ecommerce-product-catalogue/
     └── workflows/
         └── test.yml
 
-🔄 Application Flow
+🔄 Complete Application Flow
 User Opens Website
         ↓
 Vite Development / Production Environment
+        ↓
+Load Saved State
         ↓
 Loading Overlay
         ↓
@@ -288,15 +387,27 @@ Fetch Rick and Morty API
         ↓
 Normalize API Records
         ↓
-Create 15,000 Records
+Create 20,000 Records
         ↓
 Prepare Filters
+        ↓
+Restore Saved Preferences
+        ↓
+Restore Bookmarks
         ↓
 Render Catalogue
         ↓
 Search / Filter / Sort
         ↓
+Save Filter State
+        ↓
+Bookmark Records
+        ↓
+Save Bookmark State
+        ↓
 Pagination
+        ↓
+Save Current Page
         ↓
 Responsive Layout
         ↓
@@ -312,21 +423,26 @@ Advantages
 - Absolute imports
 - Optimized production build
 - Environment-based configuration
-- 15,000-record performance testing
+- 20,000-record performance testing
 - Mobile-first responsive design
 - Tablet and desktop breakpoints
 - Touch-friendly interactions
 - Reusable API functions
 - Automated tests
+- Persistent user state
+- Persistent bookmarks
+- Persistent filters
 - Easy maintenance
 - Accessibility support
 Trade-offs
-- The public API contains fewer unique characters than 15,000.
-- API-derived records are reused to create the 15,000-record stress dataset.
+- The public API contains fewer unique characters than 20,000.
+- API-derived records are reused to create the 20,000-record stress dataset.
 - Client-side filtering keeps records in browser memory.
 - Large datasets require additional browser memory.
 - CSS animations add a small amount of rendering work.
 - Touch devices cannot use hover interactions, so touch feedback is provided instead.
+- Browser storage availability can vary by browser or privacy settings.
+- Persisted data is limited to lightweight application state rather than complete catalogue records.
 📝 Design Notes
 The project keeps configuration separate from application logic.
 
@@ -344,18 +460,30 @@ The Day 15 implementation focuses on:
 - Accessibility
 - Security
 - Maintainability
-📌 Day 15 Final Summary
-Day 15 upgraded the ShopZone e-commerce product catalogue with:
-- Vite configuration environments
-- Absolute imports
-- Production build optimization
-- Asset processing
-- Environment-based settings
-- 15,000-record performance testing
-- Mobile-first CSS
-- Responsive breakpoint layouts
-- Touch-friendly interactions
-- Desktop hover adaptations
+The Day 16 implementation extends the project with:
+- Persistent application state
+- Search persistence
+- Filter persistence
+- Sort persistence
+- Bookmark persistence
+- Pagination persistence
+- Safe browser storage handling
+- Large dataset performance testing
+📌 Day 16 Final Summary
+Day 16 upgraded the ShopZone e-commerce product catalogue with:
+- State persistence
+- localStorage integration
+- Search input persistence
+- Status filter persistence
+- Species filter persistence
+- Sort persistence
+- Bookmark functionality
+- Persistent bookmarks
+- Current page persistence
+- Automatic state restoration
+- Safe storage parsing
+- Storage error handling
+- 20,000-record performance testing
 - Search and filtering
 - Sorting and pagination
 - Loading and skeleton effects
@@ -365,15 +493,29 @@ Day 15 upgraded the ShopZone e-commerce product catalogue with:
 - Security checks
 - Accessibility support
 - Automated testing
-Final Status
-- ✅ 15,000 records handled successfully
-- ✅ 7 / 7 tests passed
-- ✅ Production build successful
+📌 Final Project Status
+Day 15
 - ✅ Vite configuration implemented
 - ✅ Absolute imports implemented
 - ✅ Environment configuration implemented
+- ✅ Production optimization implemented
 - ✅ Mobile-first layout implemented
 - ✅ Responsive breakpoints implemented
 - ✅ Touch interaction support implemented
+- ✅ 15,000-record testing completed
 - ✅ Day 15 Task 1 completed
 - ✅ Day 15 Task 2 completed
+Day 16
+- ✅ 20,000 records handled successfully
+- ✅ State persistence implemented
+- ✅ Search persistence implemented
+- ✅ Filter persistence implemented
+- ✅ Sort persistence implemented
+- ✅ Bookmark persistence implemented
+- ✅ Current page persistence implemented
+- ✅ Storage error handling implemented
+- ✅ 7 / 7 tests passed
+- ✅ Production build successful
+- ✅ README documentation updated
+🎯 Project Result
+ShopZone is now a responsive, performance-focused and state-persistent e-commerce catalogue capable of processing 20,000 records while maintaining user preferences, bookmarks, filters and pagination state across page refreshes.
