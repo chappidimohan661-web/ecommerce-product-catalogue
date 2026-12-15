@@ -2,11 +2,11 @@
 
 ## E-commerce Product Catalogue
 
-ShopZone is a responsive and interactive e-commerce product catalogue built using **HTML5, CSS3, Vanilla JavaScript, Vite, Vitest and the Rick and Morty REST API**.
+ShopZone is a responsive, interactive and accessible e-commerce product catalogue built using **HTML5, CSS3, Vanilla JavaScript, Vite, Vitest and the Rick and Morty REST API**.
 
 Day 15 upgraded the application with **Vite configuration environments, absolute imports, production build optimization, mobile-first responsive layouts, touch-friendly interactions and large dataset performance testing**.
 
-Day 16 adds **state persistence using localStorage, persistent filters, search input persistence, bookmark persistence, current-page persistence and 20,000-record performance testing**.
+Day 16 adds **state persistence using localStorage, persistent filters, search input persistence, bookmark persistence, current-page persistence, 20,000-record performance testing and a complete web accessibility enhancement layer**.
 
 ---
 
@@ -21,6 +21,7 @@ Day 16 adds **state persistence using localStorage, persistent filters, search i
 - Vitest
 - GitHub Actions
 - localStorage API
+- Lighthouse Accessibility Audit
 
 ---
 
@@ -151,8 +152,8 @@ This prevents mobile users from depending on hover interactions.
 State Persistence – Local Storage
 Day 16 Task 1 focuses on maintaining application state between page refreshes using browser storage.
 
-The application now remembers important user interactions instead of resetting everything after a refresh.
-✨ Day 16 Features
+The application remembers important user interactions instead of resetting everything after a refresh.
+✨ Day 16 Task 1 Features
 - 20,000-record processing
 - Search input persistence
 - Status filter persistence
@@ -193,7 +194,7 @@ shopzone_page_v1
 
 This keeps persisted application state organized and reduces conflicts with unrelated browser storage.
 ⭐ Bookmark System
-Each catalogue card includes a bookmark control.
+Each catalogue card includes an accessible bookmark control.
 
 Users can:
 - Add a bookmark
@@ -231,6 +232,157 @@ User Interacts
         ↓
 Save Updated State
 
+♿ Day 16 Task 2
+Web Accessibility Audit
+Day 16 Task 2 focuses on improving the accessibility of the ShopZone catalogue.
+
+The application was enhanced with semantic HTML, ARIA attributes, keyboard navigation, visible focus indicators, accessible interactive controls, contrast improvements and Lighthouse accessibility auditing.
+✨ Accessibility Features
+Semantic HTML
+The interface uses semantic elements such as:
+- <header>
+- <nav>
+- <main>
+- <section>
+- <article>
+- <footer>
+This provides a meaningful document structure for screen readers and assistive technologies.
+⌨️ Keyboard Navigation
+All important interactive controls can be reached using the keyboard.
+
+Keyboard-accessible elements include:
+- Navigation links
+- Search input
+- Filter controls
+- Sort control
+- Bookmark buttons
+- Pagination buttons
+- Toast close buttons
+- Other interactive controls
+The application provides visible focus indicators using:
+:focus-visible
+
+⏭️ Skip Navigation
+A skip link was added to allow keyboard users to quickly move to the main content.
+<a class="skip-link" href="#main-content">
+    Skip to main content
+</a>
+
+This reduces unnecessary keyboard navigation through repeated header content.
+🏷️ ARIA Labels
+ARIA attributes are used where additional context is required.
+
+Examples include:
+- aria-label
+- aria-labelledby
+- aria-live
+- aria-atomic
+- aria-current
+- aria-pressed
+- aria-hidden
+These attributes improve communication between the application and assistive technologies.
+⭐ Accessible Bookmark Controls
+Bookmark buttons provide meaningful accessible names.
+
+The button dynamically communicates whether the record can be bookmarked or unbookmarked.
+
+Examples:
+Add bookmark for Rick Sanchez
+
+Remove bookmark for Rick Sanchez
+
+Bookmark state is also communicated using:
+aria-pressed="true"
+
+or:
+aria-pressed="false"
+
+📄 Accessible Pagination
+Pagination buttons include descriptive labels such as:
+Go to previous page
+Go to page 2
+Go to next page
+
+The current page is identified using:
+aria-current="page"
+
+This allows keyboard and screen-reader users to understand the current pagination state.
+🔔 Live Status Messages
+Dynamic application updates use live regions.
+
+Examples include:
+- Loading messages
+- API status
+- Filter results
+- Toast notifications
+- Empty catalogue messages
+The application uses:
+aria-live="polite"
+
+so important updates can be communicated without unnecessarily interrupting the user.
+🖼️ Accessible Images
+Catalogue images include meaningful alternative text.
+
+Example:
+<img
+    alt="Rick Sanchez character image"
+>
+
+Decorative interface icons can be hidden from assistive technologies using:
+aria-hidden="true"
+
+🎨 Focus Visibility
+Interactive elements provide clear visual focus indicators.
+
+The project uses:
+:focus-visible {
+    outline: 3px solid #4338ca;
+    outline-offset: 4px;
+}
+
+This makes keyboard focus easier to identify.
+🎨 Contrast Improvements
+Text and interactive elements were reviewed and adjusted to improve readability.
+
+Accessibility improvements include:
+- Stronger text contrast
+- Clear focus indicators
+- Visible button states
+- Readable secondary text
+- Clear form control borders
+- Improved bookmark button contrast
+- Accessible pagination states
+📱 Touch Accessibility
+Interactive controls maintain touch-friendly sizes.
+
+The project uses a minimum interactive target around:
+44px
+
+This makes buttons easier to operate on mobile devices.
+♿ Reduced Motion
+The project respects the user's reduced-motion preference.
+@media (prefers-reduced-motion: reduce)
+
+Animations and transitions are reduced or disabled when requested by the operating system.
+🔍 Lighthouse Accessibility Audit
+The application was tested using the Chrome Lighthouse Accessibility audit.
+
+Audit configuration:
+- Mode: Navigation
+- Device: Mobile
+- Category: Accessibility
+The Lighthouse audit was used to check:
+- Accessibility structure
+- ARIA usage
+- Keyboard accessibility
+- Form labels
+- Interactive element accessibility
+- Image accessibility
+- Focus visibility
+- Contrast-related issues
+- Navigation accessibility
+Lighthouse Result
+The final Lighthouse accessibility result was reviewed after implementing the Day 16 Task 2 accessibility improvements.
 📊 20,000 Record Performance
 The Day 16 application is configured to process:
 20,000 records
@@ -298,18 +450,6 @@ The project includes:
 - Validation of persisted bookmark IDs
 - Graceful storage error handling
 Browser storage contains only application preferences and bookmark IDs.
-♿ Accessibility
-Accessibility features include:
-- Semantic HTML
-- Accessible form controls
-- ARIA attributes
-- Keyboard-friendly controls
-- Accessible toast notifications
-- Lazy-loaded images
-- Reduced-motion support
-- Touch-friendly controls
-- Responsive layouts
-- Accessible bookmark buttons
 🧪 Testing
 Vitest is used for automated testing.
 
@@ -395,6 +535,8 @@ Restore Saved Preferences
         ↓
 Restore Bookmarks
         ↓
+Restore Current Page
+        ↓
 Render Catalogue
         ↓
 Search / Filter / Sort
@@ -411,7 +553,9 @@ Save Current Page
         ↓
 Responsive Layout
         ↓
-Touch / Desktop Interaction
+Keyboard / Touch / Desktop Interaction
+        ↓
+Accessibility Feedback
         ↓
 Performance Measurement
         ↓
@@ -432,8 +576,10 @@ Advantages
 - Persistent user state
 - Persistent bookmarks
 - Persistent filters
+- Keyboard accessibility
+- ARIA support
+- Lighthouse accessibility auditing
 - Easy maintenance
-- Accessibility support
 Trade-offs
 - The public API contains fewer unique characters than 20,000.
 - API-derived records are reused to create the 20,000-record stress dataset.
@@ -443,11 +589,12 @@ Trade-offs
 - Touch devices cannot use hover interactions, so touch feedback is provided instead.
 - Browser storage availability can vary by browser or privacy settings.
 - Persisted data is limited to lightweight application state rather than complete catalogue records.
+- Accessibility attributes add additional markup and implementation complexity.
 📝 Design Notes
 The project keeps configuration separate from application logic.
 
 The interface uses subtle animations to provide feedback without distracting users.
-
+Day 15 Implementation
 The Day 15 implementation focuses on:
 - Clean module structure
 - Reusable imports
@@ -460,7 +607,8 @@ The Day 15 implementation focuses on:
 - Accessibility
 - Security
 - Maintainability
-The Day 16 implementation extends the project with:
+Day 16 Task 1 Implementation
+The Day 16 Task 1 implementation extends the project with:
 - Persistent application state
 - Search persistence
 - Filter persistence
@@ -469,6 +617,21 @@ The Day 16 implementation extends the project with:
 - Pagination persistence
 - Safe browser storage handling
 - Large dataset performance testing
+Day 16 Task 2 Implementation
+The Day 16 Task 2 implementation extends the project with:
+- Semantic HTML
+- ARIA labels
+- ARIA live regions
+- Keyboard navigation
+- Skip navigation
+- Visible focus indicators
+- Accessible bookmark controls
+- Accessible pagination
+- Accessible form controls
+- Improved text contrast
+- Touch-friendly controls
+- Reduced-motion support
+- Lighthouse accessibility auditing
 📌 Day 16 Final Summary
 Day 16 upgraded the ShopZone e-commerce product catalogue with:
 - State persistence
@@ -491,7 +654,16 @@ Day 16 upgraded the ShopZone e-commerce product catalogue with:
 - Input validation
 - Error handling
 - Security checks
-- Accessibility support
+- Semantic HTML
+- ARIA labels
+- Keyboard navigation
+- Skip navigation
+- Accessible bookmarks
+- Accessible pagination
+- Focus-visible indicators
+- Contrast improvements
+- Reduced-motion support
+- Lighthouse accessibility audit
 - Automated testing
 📌 Final Project Status
 Day 15
@@ -506,6 +678,7 @@ Day 15
 - ✅ Day 15 Task 1 completed
 - ✅ Day 15 Task 2 completed
 Day 16
+Task 1 – State Persistence
 - ✅ 20,000 records handled successfully
 - ✅ State persistence implemented
 - ✅ Search persistence implemented
@@ -516,6 +689,21 @@ Day 16
 - ✅ Storage error handling implemented
 - ✅ 7 / 7 tests passed
 - ✅ Production build successful
+Task 2 – Web Accessibility Audit
+- ✅ Semantic HTML implemented
+- ✅ ARIA labels implemented
+- ✅ Keyboard navigation implemented
+- ✅ Skip navigation implemented
+- ✅ Focus-visible states implemented
+- ✅ Accessible bookmark controls implemented
+- ✅ Accessible pagination implemented
+- ✅ Live regions implemented
+- ✅ Contrast improvements implemented
+- ✅ Touch accessibility maintained
+- ✅ Reduced-motion support maintained
+- ✅ Lighthouse accessibility audit completed
 - ✅ README documentation updated
 🎯 Project Result
-ShopZone is now a responsive, performance-focused and state-persistent e-commerce catalogue capable of processing 20,000 records while maintaining user preferences, bookmarks, filters and pagination state across page refreshes.
+ShopZone is now a responsive, performance-focused, state-persistent and accessibility-focused e-commerce catalogue capable of processing 20,000 records while maintaining user preferences, bookmarks, filters and pagination state across page refreshes.
+
+The application also provides keyboard-friendly navigation, ARIA support, accessible interactive controls, visible focus states, responsive touch interactions and Lighthouse-based accessibility verification.

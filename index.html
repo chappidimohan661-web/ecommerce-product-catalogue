@@ -11,7 +11,7 @@
 
     <meta
         name="description"
-        content="ShopZone asynchronous API catalogue with aesthetic CSS micro-effects and support for 10,000 processed records."
+        content="ShopZone accessible API-powered e-commerce catalogue with support for 20,000 processed records."
     >
 
     <meta
@@ -19,41 +19,72 @@
         content="#111827"
     >
 
-    <title>ShopZone - Async API Catalogue</title>
+    <title>ShopZone - Accessible API Catalogue</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+    <!-- ================= SKIP LINK ================= -->
+
+    <a
+        class="skip-link"
+        href="#main-content"
+    >
+        Skip to main content
+    </a>
+
+
     <!-- ================= HEADER ================= -->
 
-    <header class="site-header">
+    <header
+        class="site-header"
+        role="banner"
+    >
 
         <div class="container header-container">
 
-            <a href="#home" class="logo">
-                🛍️ ShopZone
+            <a
+                href="#home"
+                class="logo"
+                aria-label="ShopZone home"
+            >
+                <span aria-hidden="true">🛍️</span>
+                ShopZone
             </a>
+
 
             <nav
                 class="main-nav"
                 aria-label="Main navigation"
             >
 
-                <a href="#home">
+                <a
+                    href="#home"
+                    aria-label="Go to Home section"
+                >
                     Home
                 </a>
 
-                <a href="#dashboard">
+                <a
+                    href="#dashboard"
+                    aria-label="Go to Performance Dashboard section"
+                >
                     Dashboard
                 </a>
 
-                <a href="#products">
+                <a
+                    href="#products"
+                    aria-label="Go to API Catalogue section"
+                >
                     API Catalogue
                 </a>
 
-                <a href="#about">
+                <a
+                    href="#about"
+                    aria-label="Go to About section"
+                >
                     About
                 </a>
 
@@ -66,13 +97,17 @@
 
     <!-- ================= MAIN ================= -->
 
-    <main>
+    <main
+        id="main-content"
+        tabindex="-1"
+    >
 
         <!-- ================= HERO ================= -->
 
         <section
             class="hero"
             id="home"
+            aria-labelledby="hero-title"
         >
 
             <div class="container hero-container">
@@ -80,23 +115,24 @@
                 <div class="hero-content">
 
                     <p class="eyebrow">
-                        DAY 14 • TASK 2
+                        DAY 16 • TASK 2
                     </p>
 
-                    <h1>
-                        API-Powered
+                    <h1 id="hero-title">
+                        Accessible
                         <span>Product Catalogue</span>
                     </h1>
 
                     <p>
-                        Explore an interactive 10,000-record
-                        catalogue with smooth loading transitions,
-                        micro-interactions and animated feedback.
+                        Explore an accessible 20,000-record catalogue
+                        with keyboard navigation, screen-reader support,
+                        clear focus states and responsive interactions.
                     </p>
 
                     <a
                         href="#products"
                         class="primary-button"
+                        aria-label="Explore the API catalogue"
                     >
                         Explore Catalogue
                     </a>
@@ -104,24 +140,33 @@
                 </div>
 
 
-                <div class="hero-card">
+                <div
+                    class="hero-card"
+                    aria-label="Catalogue technology summary"
+                >
 
-                    <div class="hero-icon">
+                    <div
+                        class="hero-icon"
+                        aria-hidden="true"
+                    >
                         🌐
                     </div>
 
                     <h2>
-                        Async API
+                        Accessible API
                     </h2>
 
                     <p>
                         Rick and Morty Public API
                     </p>
 
-                    <div class="hero-stats">
+                    <div
+                        class="hero-stats"
+                        aria-label="Project statistics"
+                    >
 
                         <div>
-                            <strong>10K</strong>
+                            <strong>20K</strong>
                             <span>Records</span>
                         </div>
 
@@ -131,8 +176,8 @@
                         </div>
 
                         <div>
-                            <strong>CSS</strong>
-                            <span>Effects</span>
+                            <strong>A11Y</strong>
+                            <span>Focus</span>
                         </div>
 
                     </div>
@@ -149,6 +194,7 @@
         <section
             class="dashboard-section"
             id="dashboard"
+            aria-labelledby="dashboard-title"
         >
 
             <div class="container">
@@ -159,23 +205,29 @@
                         PERFORMANCE DASHBOARD
                     </p>
 
-                    <h2>
+                    <h2 id="dashboard-title">
                         API Processing Overview
                     </h2>
 
                     <p>
                         Real-time statistics from asynchronous
-                        API fetching and 10,000-record processing.
+                        API fetching and 20,000-record processing.
                     </p>
 
                 </div>
 
 
-                <div class="dashboard-grid">
+                <div
+                    class="dashboard-grid"
+                    aria-label="Performance statistics"
+                >
 
                     <article class="dashboard-card">
 
-                        <div class="dashboard-icon">
+                        <div
+                            class="dashboard-icon"
+                            aria-hidden="true"
+                        >
                             🌐
                         </div>
 
@@ -185,7 +237,10 @@
                                 API Records
                             </p>
 
-                            <h3 id="apiRecordCount">
+                            <h3
+                                id="apiRecordCount"
+                                aria-live="polite"
+                            >
                                 0
                             </h3>
 
@@ -196,7 +251,10 @@
 
                     <article class="dashboard-card">
 
-                        <div class="dashboard-icon">
+                        <div
+                            class="dashboard-icon"
+                            aria-hidden="true"
+                        >
                             📦
                         </div>
 
@@ -206,7 +264,10 @@
                                 Processed Records
                             </p>
 
-                            <h3 id="processedRecordCount">
+                            <h3
+                                id="processedRecordCount"
+                                aria-live="polite"
+                            >
                                 0
                             </h3>
 
@@ -217,7 +278,10 @@
 
                     <article class="dashboard-card">
 
-                        <div class="dashboard-icon">
+                        <div
+                            class="dashboard-icon"
+                            aria-hidden="true"
+                        >
                             ⚡
                         </div>
 
@@ -227,7 +291,10 @@
                                 Fetch Time
                             </p>
 
-                            <h3 id="fetchTime">
+                            <h3
+                                id="fetchTime"
+                                aria-live="polite"
+                            >
                                 0 ms
                             </h3>
 
@@ -238,7 +305,10 @@
 
                     <article class="dashboard-card">
 
-                        <div class="dashboard-icon">
+                        <div
+                            class="dashboard-icon"
+                            aria-hidden="true"
+                        >
                             🚀
                         </div>
 
@@ -248,7 +318,10 @@
                                 Render Time
                             </p>
 
-                            <h3 id="renderTime">
+                            <h3
+                                id="renderTime"
+                                aria-live="polite"
+                            >
                                 0 ms
                             </h3>
 
@@ -268,6 +341,7 @@
         <section
             class="catalogue-section"
             id="products"
+            aria-labelledby="catalogue-title"
         >
 
             <div class="container">
@@ -275,16 +349,16 @@
                 <div class="section-heading">
 
                     <p class="eyebrow">
-                        API CATALOGUE
+                        ACCESSIBLE API CATALOGUE
                     </p>
 
-                    <h2>
+                    <h2 id="catalogue-title">
                         Explore API Records
                     </h2>
 
                     <p>
                         Search, filter and sort asynchronously
-                        loaded API records.
+                        loaded API records using keyboard or mouse.
                     </p>
 
                 </div>
@@ -297,6 +371,7 @@
                     class="status-message"
                     role="status"
                     aria-live="polite"
+                    aria-atomic="true"
                 >
                     Loading API data...
                 </div>
@@ -304,21 +379,32 @@
 
                 <!-- CONTROLS -->
 
-                <div class="catalogue-controls">
+                <div
+                    class="catalogue-controls"
+                    role="search"
+                    aria-label="Catalogue search and filters"
+                >
 
                     <div class="control-group">
 
                         <label for="searchInput">
-                            Search
+                            Search characters
                         </label>
 
                         <input
                             type="search"
                             id="searchInput"
+                            name="search"
                             placeholder="Search characters..."
                             maxlength="100"
                             autocomplete="off"
+                            aria-label="Search characters by name"
+                            aria-describedby="search-help"
                         >
+
+                        <small id="search-help">
+                            Type a character name to filter records.
+                        </small>
 
                     </div>
 
@@ -329,7 +415,11 @@
                             Status
                         </label>
 
-                        <select id="statusFilter">
+                        <select
+                            id="statusFilter"
+                            name="status"
+                            aria-label="Filter characters by status"
+                        >
 
                             <option value="all">
                                 All Status
@@ -358,7 +448,11 @@
                             Species
                         </label>
 
-                        <select id="speciesFilter">
+                        <select
+                            id="speciesFilter"
+                            name="species"
+                            aria-label="Filter characters by species"
+                        >
 
                             <option value="all">
                                 All Species
@@ -375,7 +469,11 @@
                             Sort
                         </label>
 
-                        <select id="sortSelect">
+                        <select
+                            id="sortSelect"
+                            name="sort"
+                            aria-label="Sort catalogue records"
+                        >
 
                             <option value="default">
                                 Default
@@ -406,23 +504,36 @@
 
                 <!-- CATALOGUE INFORMATION -->
 
-                <div class="catalogue-info">
+                <div
+                    class="catalogue-info"
+                    aria-label="Catalogue result information"
+                >
 
                     <div>
 
-                        <strong id="productCount">
+                        <strong
+                            id="productCount"
+                            aria-live="polite"
+                        >
                             0
                         </strong>
 
-                        records found
+                        <span>
+                            records found
+                        </span>
 
                     </div>
 
                     <div>
 
-                        Processing time:
+                        <span>
+                            Processing time:
+                        </span>
 
-                        <strong id="loadTime">
+                        <strong
+                            id="loadTime"
+                            aria-live="polite"
+                        >
                             0 ms
                         </strong>
 
@@ -437,6 +548,7 @@
                     id="productGrid"
                     class="product-grid"
                     aria-live="polite"
+                    aria-label="API catalogue records"
                 >
                 </div>
 
@@ -446,10 +558,15 @@
                 <div
                     id="emptyState"
                     class="empty-state"
+                    role="status"
+                    aria-live="polite"
                     hidden
                 >
 
-                    <div class="empty-icon">
+                    <div
+                        class="empty-icon"
+                        aria-hidden="true"
+                    >
                         🔍
                     </div>
 
@@ -466,12 +583,12 @@
 
                 <!-- PAGINATION -->
 
-                <div
+                <nav
                     id="pagination"
                     class="pagination"
                     aria-label="Catalogue pagination"
                 >
-                </div>
+                </nav>
 
             </div>
 
@@ -483,6 +600,7 @@
         <section
             class="about-section"
             id="about"
+            aria-labelledby="about-title"
         >
 
             <div class="container">
@@ -490,33 +608,37 @@
                 <div class="section-heading">
 
                     <p class="eyebrow">
-                        DAY 14 TASK 2
+                        DAY 16 TASK 2
                     </p>
 
-                    <h2>
-                        Aesthetic CSS Micro-effects
+                    <h2 id="about-title">
+                        Web Accessibility Audit
                     </h2>
 
                     <p>
-                        Smooth visual feedback and subtle
-                        interactions improve the user experience.
+                        Accessibility improvements make the catalogue
+                        easier to use with keyboards, assistive
+                        technologies and different viewing conditions.
                     </p>
 
                 </div>
 
 
-                <div class="about-content">
+                <div
+                    class="about-content"
+                    aria-label="Accessibility features"
+                >
 
                     <div class="about-card">
 
                         <h3>
-                            ✨ Loading Effects
+                            <span aria-hidden="true">⌨️</span>
+                            Keyboard Navigation
                         </h3>
 
                         <p>
-                            Smooth loading overlay and animated
-                            spinner provide visual feedback while
-                            processing API records.
+                            Interactive controls and navigation can be
+                            reached and operated using the keyboard.
                         </p>
 
                     </div>
@@ -525,12 +647,14 @@
                     <div class="about-card">
 
                         <h3>
-                            🔔 Toast Notifications
+                            <span aria-hidden="true">🏷️</span>
+                            ARIA Labels
                         </h3>
 
                         <p>
-                            Custom toast panels provide quick
-                            feedback for user actions.
+                            Accessible names, labels and live regions
+                            provide useful information to assistive
+                            technologies.
                         </p>
 
                     </div>
@@ -539,12 +663,13 @@
                     <div class="about-card">
 
                         <h3>
-                            🃏 Card Interactions
+                            <span aria-hidden="true">🎨</span>
+                            Contrast & Focus
                         </h3>
 
                         <p>
-                            Product cards use subtle hover,
-                            transform and shadow effects.
+                            Clear text contrast and visible focus
+                            indicators improve keyboard usability.
                         </p>
 
                     </div>
@@ -553,12 +678,13 @@
                     <div class="about-card">
 
                         <h3>
-                            🔒 Security
+                            <span aria-hidden="true">🔒</span>
+                            Security
                         </h3>
 
                         <p>
-                            User input is validated and dynamic
-                            content is rendered safely.
+                            User input is validated and dynamic content
+                            is rendered safely.
                         </p>
 
                     </div>
@@ -574,12 +700,15 @@
 
     <!-- ================= FOOTER ================= -->
 
-    <footer class="site-footer">
+    <footer
+        class="site-footer"
+        role="contentinfo"
+    >
 
         <div class="container">
 
             <p>
-                © 2026 ShopZone. Day 14 Task 2.
+                © 2026 ShopZone. Day 16 Task 2.
             </p>
 
             <p>
@@ -600,16 +729,24 @@
         aria-hidden="true"
     >
 
-        <div class="loading-panel">
+        <div
+            class="loading-panel"
+            role="status"
+            aria-live="polite"
+            aria-label="Loading catalogue"
+        >
 
-            <div class="loading-spinner"></div>
+            <div
+                class="loading-spinner"
+                aria-hidden="true"
+            ></div>
 
             <p>
                 Loading catalogue...
             </p>
 
             <span id="loadingProgress">
-                Preparing 10,000 records...
+                Preparing 20,000 records...
             </span>
 
         </div>
@@ -622,6 +759,7 @@
     <div
         id="toastContainer"
         class="toast-container"
+        role="status"
         aria-live="polite"
         aria-atomic="true"
     >

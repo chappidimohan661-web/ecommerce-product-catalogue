@@ -1561,3 +1561,268 @@ a {
             1 !important;
     }
 }
+/* =====================================================
+   DAY 16 TASK 2 - ACCESSIBILITY ENHANCEMENTS
+   ===================================================== */
+
+
+/* ================= SKIP LINK ================= */
+
+.skip-link {
+    position: fixed;
+
+    top: 10px;
+    left: 10px;
+
+    z-index: 10000;
+
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    background: #111827;
+    color: #ffffff;
+
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    transform: translateY(-150%);
+
+    transition:
+        transform 0.2s ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+
+/* ================= KEYBOARD FOCUS ================= */
+
+:focus-visible {
+    outline: 3px solid #4338ca;
+    outline-offset: 4px;
+}
+
+
+/* Navigation keyboard focus */
+
+.main-nav a:focus-visible {
+    color: #111827;
+
+    outline: 3px solid #4338ca;
+    outline-offset: 4px;
+
+    border-radius: 5px;
+}
+
+
+/* Logo keyboard focus */
+
+.logo:focus-visible {
+    outline: 3px solid #4338ca;
+    outline-offset: 5px;
+
+    border-radius: 6px;
+}
+
+
+/* Primary button focus */
+
+.primary-button:focus-visible {
+    outline: 3px solid #4338ca;
+    outline-offset: 4px;
+
+    box-shadow:
+        0 0 0 5px rgba(67, 56, 202, 0.18);
+}
+
+
+/* ================= FORM ACCESSIBILITY ================= */
+
+.control-group small {
+    color: #475569;
+
+    font-size: 0.72rem;
+
+    line-height: 1.4;
+}
+
+
+/* Strong keyboard focus for form controls */
+
+.control-group input:focus-visible,
+.control-group select:focus-visible {
+    border-color: #4338ca;
+
+    outline: 3px solid #4338ca;
+    outline-offset: 2px;
+
+    box-shadow:
+        0 0 0 4px rgba(67, 56, 202, 0.12);
+}
+
+
+/* ================= BOOKMARK BUTTON ================= */
+
+.bookmark-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 42px;
+    min-height: 42px;
+
+    margin-top: 6px;
+
+    padding: 6px 10px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #334155;
+
+    font-size: 1.15rem;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        color 0.2s ease;
+}
+
+.bookmark-button:hover {
+    border-color: #4f46e5;
+
+    background: #eef2ff;
+
+    color: #3730a3;
+}
+
+.bookmark-button.bookmarked {
+    border-color: #4f46e5;
+
+    background: #eef2ff;
+
+    color: #3730a3;
+}
+
+.bookmark-button:focus-visible {
+    outline: 3px solid #4338ca;
+
+    outline-offset: 3px;
+
+    box-shadow:
+        0 0 0 4px rgba(67, 56, 202, 0.12);
+}
+
+.bookmark-button:active {
+    transform: scale(0.94);
+}
+
+
+/* ================= ACCESSIBLE STATUS ================= */
+
+.status-message {
+    color: #334155;
+}
+
+
+/* ================= PAGINATION FOCUS ================= */
+
+.pagination-button:focus-visible {
+    outline: 3px solid #4338ca;
+
+    outline-offset: 3px;
+
+    box-shadow:
+        0 0 0 4px rgba(67, 56, 202, 0.12);
+}
+
+
+/* ================= EMPTY STATE ================= */
+
+.empty-state:focus-visible {
+    outline: 3px solid #4338ca;
+
+    outline-offset: 4px;
+}
+
+
+/* ================= HIGH CONTRAST TEXT ================= */
+
+.product-details span {
+    color: #334155;
+}
+
+.product-source {
+    color: #475569;
+}
+
+.about-card p {
+    color: #475569;
+}
+
+.hero-content > p:not(.eyebrow) {
+    color: #374151;
+}
+
+.section-heading > p:last-child {
+    color: #475569;
+}
+
+.hero-card > p {
+    color: #475569;
+}
+
+
+/* ================= KEYBOARD HOVER/FLOW ================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .bookmark-button:hover {
+        transform: translateY(-1px);
+    }
+
+}
+
+
+/* ================= TOUCH ACCESSIBILITY ================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .bookmark-button:hover {
+        transform: none;
+
+        border-color: #cbd5e1;
+
+        background: #ffffff;
+
+        color: #334155;
+    }
+
+    .bookmark-button:active {
+        transform: scale(0.94);
+    }
+
+}
+
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .skip-link,
+    .bookmark-button {
+        transition: none;
+    }
+
+}
